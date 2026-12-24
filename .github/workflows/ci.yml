@@ -1,0 +1,42 @@
+name: LedgerGuard CI
+
+on:
+  push:
+    branches: ["main", "master"]
+  pull_request:
+    branches: ["main", "master"]
+
+jobs:
+  verify:
+    name: Typecheck, Lint, Unit/API Tests & Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Strict TypeScript check
+        run: npm run typecheck
+
+      - name: ESLint check
+        run: npm run lint
+
+      - name: Vitest suite
+        run: npm run test
+
+      - name: Production Next.js build
+        run: npm run build
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:27017/ledgerguard_ci
+          JWT_SECRET: ci-build-placeholder-secret-minimum-32-chars
+          GEMINI_API_KEY: ci-placeholder-key
+          STORAGE_MODE: local

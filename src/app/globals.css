@@ -1,0 +1,376 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --in-oklab: ;
+  --in-oklch: ;
+  --lg-bg-canvas: #f7f8fc;
+  --lg-bg-surface: #ffffff;
+  --lg-bg-elevated: #ffffff;
+  --lg-bg-muted: #f1f5f9;
+  --lg-border: #e4e7ef;
+  --lg-border-hover: #c7d2fe;
+  --lg-ink-primary: #0b1120;
+  --lg-ink-secondary: #475569;
+  --lg-accent: #4338ca;
+  --lg-accent-bright: #6366f1;
+  --lg-shadow-card: 0 1px 2px rgb(15 23 42 / 0.04), 0 6px 20px -6px rgb(15 23 42 / 0.06);
+  --lg-shadow-hover: 0 8px 24px -6px rgb(67 56 202 / 0.14), 0 2px 6px rgb(15 23 42 / 0.06);
+  scrollbar-color: #cbd5e1 #f1f5f9;
+}
+
+@supports (background: linear-gradient(in oklab, white, black)) {
+  :root {
+    --in-oklab: in oklab;
+    --in-oklch: in oklch;
+  }
+}
+
+html.dark {
+  color-scheme: dark;
+  --lg-bg-canvas: #060911;
+  --lg-bg-surface: #0b101b;
+  --lg-bg-elevated: #101726;
+  --lg-bg-muted: #162033;
+  --lg-border: rgb(255 255 255 / 0.08);
+  --lg-border-hover: rgb(129 140 248 / 0.36);
+  --lg-ink-primary: #f8fafc;
+  --lg-ink-secondary: #94a3b8;
+  --lg-accent: #6366f1;
+  --lg-accent-bright: #818cf8;
+  --lg-shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 12px 32px -12px rgb(0 0 0 / 0.65);
+  --lg-shadow-hover: 0 1px 0 0 rgb(255 255 255 / 0.08) inset, 0 16px 36px -10px rgb(79 70 229 / 0.25);
+  scrollbar-color: #334155 #0b101b;
+}
+
+body {
+  background-color: var(--lg-bg-canvas);
+  color: var(--lg-ink-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--lg-accent-bright);
+  outline-offset: 2px;
+}
+
+/* Architectural FinTech Dot-Matrix & Radial Ambient Hero Aura */
+.lg-dot-grid {
+  --dot-color: rgb(15 23 42 / 0.055);
+  background-image: radial-gradient(circle, var(--dot-color) 1px, transparent 1.25px);
+  background-size: 24px 24px;
+}
+
+html.dark .lg-dot-grid {
+  --dot-color: rgb(255 255 255 / 0.055);
+}
+
+.lg-hero-aura {
+  background-image:
+    radial-gradient(
+      62% 50% at 50% -10%,
+      color-mix(in oklab, #6366f1 14%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 35% at 85% 10%,
+      color-mix(in oklab, #10b981 9%, transparent),
+      transparent 75%
+    );
+}
+
+html.dark .lg-hero-aura {
+  background-image:
+    radial-gradient(
+      65% 55% at 50% -10%,
+      color-mix(in oklab, #6366f1 24%, transparent),
+      transparent 72%
+    ),
+    radial-gradient(
+      40% 40% at 88% 12%,
+      color-mix(in oklab, #10b981 12%, transparent),
+      transparent 75%
+    );
+}
+
+/* Tactile SaaS Surface Cards */
+.lg-card {
+  background-color: var(--lg-bg-surface);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow-card);
+  transition:
+    border-color 180ms ease,
+    box-shadow 220ms ease,
+    background-color 180ms ease,
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lg-card-interactive:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg-card-interactive:hover {
+    transform: translateY(-2px);
+  }
+}
+
+/* Pointer-Tracking Radial Glaze on Bento Spotlight Cards */
+.lg-spotlight-surface {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.lg-spotlight-surface::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, #6366f1 10%, transparent),
+    transparent 65%
+  );
+  transition: opacity 240ms ease;
+}
+
+html.dark .lg-spotlight-surface::before {
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, #818cf8 16%, transparent),
+    transparent 65%
+  );
+}
+
+.lg-spotlight-surface:hover::before,
+.lg-spotlight-surface:focus-within::before {
+  opacity: 1;
+}
+
+/* Tactile Physical Button Micro-Interactions */
+.lg-btn-primary {
+  background: linear-gradient(to bottom var(--in-oklab), #1e293b, #0f172a);
+  color: #ffffff;
+  border: 1px solid rgb(255 255 255 / 0.12);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.16),
+    0 4px 12px -2px rgb(15 23 42 / 0.25);
+  transition:
+    box-shadow 180ms ease,
+    filter 180ms ease,
+    transform 140ms ease;
+}
+
+html.dark .lg-btn-primary {
+  background: linear-gradient(to bottom var(--in-oklab), #6366f1, #4f46e5);
+  border-color: rgb(165 180 252 / 0.35);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.24),
+    0 6px 20px -4px rgb(79 70 229 / 0.45);
+}
+
+.lg-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22),
+    0 8px 20px -4px rgb(79 70 229 / 0.35);
+}
+
+.lg-btn-primary:active:not(:disabled),
+.lg-btn-secondary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.lg-btn-secondary {
+  background-color: var(--lg-bg-surface);
+  color: var(--lg-ink-primary);
+  border: 1px solid var(--lg-border);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.04);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 180ms ease,
+    transform 140ms ease;
+}
+
+.lg-btn-secondary:hover:not(:disabled) {
+  border-color: var(--lg-border-hover);
+  box-shadow: 0 3px 10px -2px rgb(67 56 202 / 0.1);
+}
+
+/* Smooth Subtle Table Row Micro-Interaction */
+.lg-table-row {
+  transition: background-color 140ms ease;
+}
+
+.lg-table-row:hover {
+  background-color: color-mix(in oklab, #6366f1 4%, transparent);
+}
+
+html.dark .lg-table-row:hover {
+  background-color: color-mix(in oklab, #6366f1 9%, transparent);
+}
+
+/* Progress & Dialog Polish */
+progress.lg-progress {
+  appearance: none;
+  border: 0 solid;
+  border-radius: 9999px;
+  overflow: clip;
+  background-color: #e2e8f0;
+}
+
+html.dark progress.lg-progress {
+  background-color: #1e293b;
+}
+
+progress.lg-progress::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+progress.lg-progress::-webkit-progress-value {
+  background: linear-gradient(to right var(--in-oklab), #4338ca, #6366f1);
+  border-radius: 9999px;
+  transition: inline-size 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+progress.lg-progress::-moz-progress-bar {
+  background: linear-gradient(to right var(--in-oklab), #4338ca, #6366f1);
+  border-radius: 9999px;
+}
+
+dialog::backdrop {
+  background-color: rgb(6 9 17 / 0.6);
+  backdrop-filter: blur(5px);
+}
+
+/* Gentle Compositor-Only Entrance & Live Status Dot */
+@keyframes lg-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lg-soft-ping {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(1.25);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lg-animate-in {
+    animation: lg-fade-up 420ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .lg-live-dot {
+    animation: lg-soft-ping 2.2s ease-in-out infinite;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  aside,
+  header,
+  footer,
+  .lg-no-print {
+    display: none !important;
+  }
+
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  main {
+    padding: 0 !important;
+  }
+
+  .lg-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html.dark main,
+  html.dark main h1,
+  html.dark main h2,
+  html.dark main p,
+  html.dark main td,
+  html.dark main th,
+  html.dark main dd,
+  html.dark main dt {
+    color: #0f172a !important;
+  }
+
+  html.dark main thead {
+    background: #f1f5f9 !important;
+  }
+
+  .lg-print-table-wrap {
+    max-height: none !important;
+    overflow: visible !important;
+  }
+
+  .lg-print-table {
+    min-width: 0 !important;
+    width: 100% !important;
+    font-size: 11px !important;
+    table-layout: auto !important;
+  }
+
+  .lg-print-table th,
+  .lg-print-table td {
+    padding: 6px 8px !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+  }
+}
